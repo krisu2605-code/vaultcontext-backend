@@ -268,7 +268,7 @@ app.get("/privacy", (req, res) => {
 </style></head>
 <body><div class="wrap">
   <h1>Privacy Policy for VaultContext</h1>
-  <p class="updated"><strong>Last updated: July 14, 2026</strong></p>
+  <p class="updated"><strong>Last updated: November 28, 2026</strong></p>
   <p>This Privacy Policy describes how VaultContext collects, uses, and discloses your information when you use the Service, and tells you about your privacy rights and how the law protects you.</p>
   <p>We use your Personal Data to provide and improve the Service. By using the Service, you agree to the collection and use of information in accordance with this Privacy Policy.</p>
 
@@ -376,7 +376,17 @@ app.get("/privacy", (req, res) => {
 
   <hr>
   <h2>Security of Your Personal Data</h2>
-  <p>The security of your Personal Data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While we strive to use commercially reasonable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+  <p>Security and privacy are central to how VaultContext is built. We apply the following data-protection measures to safeguard your Personal Data and Google User Data, including sensitive data such as your calendar information and OAuth tokens:</p>
+  <ul>
+    <li><strong>Encryption in transit.</strong> All data exchanged between your device, the Service, Google's APIs, and our infrastructure providers is transmitted over encrypted connections (HTTPS/TLS).</li>
+    <li><strong>Encryption at rest.</strong> Data stored in our database (hosted on Supabase) is encrypted at rest by the database provider.</li>
+    <li><strong>Least-privilege access.</strong> VaultContext requests only read-only access to your calendar (the <code>calendar.events.readonly</code> scope), the minimum required to detect conflicts. It cannot create, edit, or delete events.</li>
+    <li><strong>Data minimization.</strong> We read only event titles and start and end times, and we store event details only for events that are part of a detected conflict. Events that are not part of a conflict are read, checked, and discarded, never stored.</li>
+    <li><strong>Restricted credentials.</strong> OAuth tokens and database access keys are held server-side only and are never exposed to the browser or any client. Secret keys and API credentials are stored as protected environment variables, not in our source code.</li>
+    <li><strong>Reputable infrastructure.</strong> We rely on established service providers (Supabase, Render, Resend, ElevenLabs) that maintain their own security controls, and we limit the data shared with each provider to what is needed to operate the Service.</li>
+    <li><strong>User control.</strong> You can revoke VaultContext's access to your Google Account at any time from your Google Account security settings, and you can request deletion of your stored data at any time.</li>
+  </ul>
+  <p>No method of transmission over the Internet or method of electronic storage is 100% secure, so while we use the measures above and other commercially reasonable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
 
   <hr>
   <h2>Children's Privacy</h2>
