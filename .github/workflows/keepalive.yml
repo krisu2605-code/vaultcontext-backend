@@ -7,4 +7,12 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS "https://vaultcontext-backend.onrender.com/keepalive?key=${{ secrets.KEEPALIVE_KEY }}"
+      - name: Ping keep-alive
+        run: curl -fsS "https://vaultcontext-backend.onrender.com/keepalive?key=${{ secrets.KEEPALIVE_KEY }}"
+      - name: Email me if it failed
+        if: failure()
+        run: |
+          curl -fsS -X POST https://api.resend.com/emails \
+            -H "Authorization: Bearer ${{ secrets.RESEND_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"from":"VaultContext <alerts@vaultcontext.online>","to":["${{ secrets.ALERT_EMAIL }}"],"subject":"keepalive FAILED","text":"The VaultContext keep-alive ping failed. Check the GitHub Actions run."}'
