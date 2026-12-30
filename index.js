@@ -1120,6 +1120,23 @@ app.post("/notifications", async (req, res) => {
 });
 
 
+// --- Keep-alive: runs one real query so Supabase sees activity ---
+// Called daily by a scheduled job. Requires KEEPALIVE_KEY so outsiders can't trigger it.
+app.get("/keepalive", async (req, res) => {
+  if (!process.env.KEEPALIVE_KEY || req.query.key !== process.env.KEEPALIVE_KEY) {
+    return res.status(403).send("Forbidden");
+  }
+  const { error } = await supabase
+    .from("calendar_connections")
+    .select("user_email")
+    .limit(1);
+  if (error) {
+    console.error("keepalive failed:", error.message);
+    return res.status(500).send("db error");
+  }
+  res.send("ok");
+});
+
 // --- Start the server ---
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
